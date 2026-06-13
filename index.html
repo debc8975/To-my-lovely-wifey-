@@ -1,0 +1,162 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>To My Love ❤️</title>
+<style>
+body{
+ margin:0;
+ overflow:hidden;
+ background:linear-gradient(135deg,#2d1806,#6f3f12,#c08b4d);
+ height:100vh;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ font-family:Georgia,serif;
+}
+.book{
+ width:min(95vw,950px);
+ position:relative;
+}
+.page{
+ background:#fff9f2;
+ border-radius:18px;
+ box-shadow:0 20px 60px rgba(0,0,0,.45);
+ padding:15px;
+ transform-origin:left center;
+ transition:transform 1.2s ease, opacity 1.2s ease;
+}
+img{width:100%;border-radius:12px;}
+button{
+ padding:12px 24px;
+ border:none;
+ border-radius:999px;
+ background:#8b5a2b;
+ color:white;
+ cursor:pointer;
+ margin-top:15px;
+}
+.hidden{
+ display:none;
+}
+.turn{
+ transform:rotateY(-90deg);
+ opacity:0;
+}
+#seal{
+ display:none;
+ text-align:center;
+ color:white;
+}
+.wax{
+ width:140px;height:140px;
+ border-radius:50%;
+ background:#8b0000;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ margin:20px auto;
+ font-size:28px;
+ box-shadow:0 0 30px rgba(255,0,0,.5);
+}
+.petal{
+ position:fixed;
+ top:-20px;
+ font-size:24px;
+ animation:fall linear infinite;
+ pointer-events:none;
+}
+.heart{
+ position:fixed;
+ bottom:-20px;
+ color:#ffb6c1;
+ animation:rise linear infinite;
+ pointer-events:none;
+}
+@keyframes fall{
+ from{transform:translateY(-10vh) rotate(0deg);}
+ to{transform:translateY(110vh) rotate(360deg);}
+}
+@keyframes rise{
+ from{transform:translateY(0);opacity:1;}
+ to{transform:translateY(-110vh);opacity:0;}
+}
+.typewriter{
+ overflow:hidden;
+ white-space:nowrap;
+ border-right:2px solid transparent;
+ animation:typing 5s steps(30,end);
+}
+@keyframes typing{
+ from{width:0}
+ to{width:100%}
+}
+</style>
+</head>
+<body>
+
+<audio autoplay loop>
+<source src="golden-brown.mp3" type="audio/mpeg">
+</audio>
+
+<div class="book">
+<div id="cover" class="page">
+<img src="cover-page.jpg">
+<button onclick="openBook()">Open My Heart ❤️</button>
+</div>
+
+<div id="letter" class="page hidden">
+<div class="typewriter"><h2>For My Love ❤️</h2></div>
+<img src="letter-page.jpg">
+<button onclick="showSeal()">Continue</button>
+</div>
+
+<div id="seal" class="hidden">
+<div class="wax">❤️</div>
+<h1>Forever Yours</h1>
+<p>From Deb ❤️</p>
+</div>
+</div>
+
+<script>
+for(let i=0;i<30;i++){
+ let p=document.createElement('div');
+ p.className='petal';
+ p.innerHTML='🌹';
+ p.style.left=Math.random()*100+'vw';
+ p.style.animationDuration=(6+Math.random()*8)+'s';
+ document.body.appendChild(p);
+}
+
+for(let i=0;i<20;i++){
+ let h=document.createElement('div');
+ h.className='heart';
+ h.innerHTML='❤';
+ h.style.left=Math.random()*100+'vw';
+ h.style.animationDuration=(8+Math.random()*8)+'s';
+ document.body.appendChild(h);
+}
+
+function openBook(){
+ let c=document.getElementById('cover');
+ c.classList.add('turn');
+ setTimeout(()=>{
+   c.style.display='none';
+   document.getElementById('letter').classList.remove('hidden');
+ },1000);
+}
+
+function showSeal(){
+ let l=document.getElementById('letter');
+ l.classList.add('turn');
+ setTimeout(()=>{
+   l.style.display='none';
+   document.getElementById('seal').classList.remove('hidden');
+   document.getElementById('seal').style.display='block';
+ },1000);
+}
+</script>
+</body>
+</html>
